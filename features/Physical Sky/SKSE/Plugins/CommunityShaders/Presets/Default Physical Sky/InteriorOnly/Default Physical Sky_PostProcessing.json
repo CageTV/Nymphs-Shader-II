@@ -1,0 +1,15 @@
+{
+    "Histogram Auto Exposure": {
+        "settings": {
+            "ExposureCompensation": -1.15,
+            "AdaptationRange": {
+                "x": -4.0,
+                "y": 0.0
+            }
+        }
+    },
+    "_feature": "PostProcessing",
+    "_metadata": {
+        "description": "Post Processing scene settings overwrite (Interior Only)"
+    }
+}

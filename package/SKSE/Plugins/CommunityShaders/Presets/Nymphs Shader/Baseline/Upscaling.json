@@ -1,0 +1,19 @@
+{
+    "frameGenerationAllowInMenus": false,
+    "frameGenerationForceEnable": 0,
+    "frameGenerationMode": 1,
+    "frameLimitMode": 1,
+    "presetDLSS": 0,
+    "qualityMode": 2,
+    "reflexFPSLimit": 60,
+    "reflexLowLatencyBoost": false,
+    "reflexLowLatencyMode": false,
+    "reflexUseFPSLimit": false,
+    "reflexUseMarkersToOptimize": false,
+    "sharpnessDLSS": 0.800000011920929,
+    "sharpnessEnabledDLSS": true,
+    "sharpnessFSR": 0.800000011920929,
+    "streamlineLogLevel": 0,
+    "upscaleMethod": 3,
+    "upscaleMethodNoDLSS": 2
+}

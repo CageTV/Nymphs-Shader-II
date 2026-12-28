@@ -1,0 +1,14 @@
+{
+    "Histogram Auto Exposure": {
+        "settings": {
+            "ExposureCompensation": -1.32
+        }
+    },
+    "_feature": "PostProcessing",
+    "_metadata": {
+        "description": "Darker caves and other indoor dungeons",
+        "targetType": "LocationType",
+        "targetName": "Dungeon",
+        "interiorOnly": true
+    }
+}
