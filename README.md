@@ -36,9 +36,7 @@ The plugin, the shader framework and most features are the work of the Community
 - Darker interiors, caves and exteriors in the Physical Sky preset
 - Nymphs name, logo, green theme and links
 
-### Included LUTs
 
-[Sswaye's Look Up Tables](https://www.nexusmods.com/skyrimspecialedition/mods/181473), by Sswaye. Pick them under Post Processing, Color Grading and Tone Mapping, Finishing LUT.
 
 ### Changed
 
