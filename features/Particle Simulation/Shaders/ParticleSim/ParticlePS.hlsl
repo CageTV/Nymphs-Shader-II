@@ -79,7 +79,7 @@ float GetSunShadow(float3 positionWS, float2 screenUV)
 	if (ShadowSampling::HasDirectionalShadows()) {
 #if defined(VOLUMETRIC_SHADOWS)
 		float detailedShadow;
-		shadow = VolumetricShadows::GetVSMShadow2D(positionWS, positionWS + FrameBuffer::CameraPosAdjust.xyz, 0, detailedShadow);
+		shadow = VolumetricShadows::GetVSMShadow2D(positionWS, detailedShadow);
 #else
 		shadow = ShadowMaskTexture.SampleLevel(LinearSampler, screenUV, 0).x;
 #endif
