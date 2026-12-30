@@ -6,13 +6,13 @@
 
 <p align="center">A Community Shader made for <a href="https://github.com/Babyjawz/nymphs-savage-world">Nymphs Savage World</a>, usable by everyone (Skyrim SE/AE).</p>
 
-<p align="center">A fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a> 2.1.5. <b>Independent project: not affiliated with or endorsed by the Community Shaders team, the Open Shaders team, Bottled Shaders or any mod list other than Nymphs Savage World.</b> Please do not ask those teams for support with it.</p>
+<p align="center">A fork of <a href="https://github.com/community-shaders/skyrim-community-shaders">Community Shaders</a> 2.2.1. <b>Independent project: not affiliated with or endorsed by the Community Shaders team, the Open Shaders team, Bottled Shaders or any mod list other than Nymphs Savage World.</b> Please do not ask those teams for support with it.</p>
 
 <p align="center"><a href="https://nymphnerds.com">Website</a> &nbsp;·&nbsp; <a href="https://discord.gg/ezJVqBJvVj">Discord</a> &nbsp;·&nbsp; <a href="./COPYING.txt">License</a></p>
 
 ## What is in it and where it came from
 
-### The base: Community Shaders 2.1.5
+### The base: Community Shaders 2.2.1
 
 The plugin, the shader framework and most features are the work of the Community Shaders authors and contributors, including Physical Sky and its "Default Physical Sky" preset (by Jiaye).
 
@@ -30,6 +30,7 @@ The plugin, the shader framework and most features are the work of the Community
 
 ### Added for Nymphs
 
+- Vanilla Fresnel (under Lighting, on by default), carried over from the first Nymphs Shader
 - The "Nymphs Shader" preset, built on Babyjawz's settings for the list
 - A Terrain Physics page in the shader menu (the [plugin](https://github.com/CageTV/Terrain-Physics) is a separate download)
 - Disc brightness and texture colour settings for Masser and Secunda, so the moons no longer glow like suns
