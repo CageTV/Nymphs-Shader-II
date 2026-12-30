@@ -1,0 +1,13 @@
+{
+    "BaseF0Multiplier": 0.32,
+    "ComplexMaterialF0Multiplier": 1.0,
+    "CubemapToF0Multiplier": 1.0,
+    "Enable": 1,
+    "EnableDynamicCubemapsConversion": 0,
+    "EnableEyeSpecialHandling": 1,
+    "EnableGGX": 0,
+    "EnableGGXOnGrass": 0,
+    "MinF0": 0.02,
+    "RoughnessMultiplier": 1.0,
+    "SpecularRoughnessBlend": 1.0
+}

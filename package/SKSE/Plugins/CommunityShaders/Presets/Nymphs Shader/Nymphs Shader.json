@@ -1,11 +1,11 @@
 {
     "name": "Nymphs Shader",
     "author": "CageTV",
-    "version": "1.0.8",
+    "version": "1.1.0",
     "type": "Baseline",
     "logo": "logo.png",
     "description": "Babyjawz's settings for the Nymphs list, with the changes made in game since.",
-    "csVersion": "2.1.5",
+    "csVersion": "2.2.1",
     "disableAtBoot": {
         "CSEditor": false,
         "CloudShadows": false,
@@ -38,6 +38,7 @@
         "TerrainVariation": false,
         "TruePBR": false,
         "Upscaling": false,
+        "VanillaFresnel": false,
         "VolumetricLighting": false,
         "VolumetricShadows": false,
         "WaterEffects": false,

@@ -13,6 +13,7 @@
 #include "Features/GrassLighting.h"
 #include "Features/HairSpecular.h"
 #include "Features/IBL.h"
+#include "Features/VanillaFresnel.h"
 #include "Features/WaterEffects.h"
 #include "Features/LODBlending.h"
 #include "Features/ParticleSim.h"
@@ -83,5 +84,6 @@ std::pair<unsigned char*, size_t> GetFeatureBufferData(bool a_inWorld)
 		globals::features::proceduralAurora.GetCommonBufferData(),
 		globals::features::atmosphericOptics.GetCommonBufferData(),
 		fireGrade,
-		globals::features::waterEffects.GetCommonBufferData(a_inWorld));
+		globals::features::waterEffects.GetCommonBufferData(a_inWorld),
+		globals::features::vanillaFresnel.settings);
 }
