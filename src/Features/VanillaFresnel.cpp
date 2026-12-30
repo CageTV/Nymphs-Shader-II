@@ -35,9 +35,9 @@ namespace
 		return true;
 	}
 
-	bool ContainsEye(std::string_view a_name)
+	bool NameContains(std::string_view a_name, std::string_view a_lowercase)
 	{
-		return !std::ranges::search(a_name, std::string_view("eye"), [](char a, char b) { return std::tolower(static_cast<unsigned char>(a)) == b; }).empty();
+		return !std::ranges::search(a_name, a_lowercase, [](char a, char b) { return std::tolower(static_cast<unsigned char>(a)) == b; }).empty();
 	}
 
 	bool IsEyeTechnique(const RE::BSLightingShader* a_shader)
@@ -56,6 +56,11 @@ namespace
 			return false;
 		}
 
+		// Lashes and brows are told apart by shape name only.
+		if (a_pass->geometry && (NameContains(a_pass->geometry->name.c_str(), "lash") || NameContains(a_pass->geometry->name.c_str(), "brows"))) {
+			return true;
+		}
+
 		const auto* lightingProperty = a_pass->shaderProperty->GetRTTI() == globals::rtti::BSLightingShaderPropertyRTTI.get() ?
 		                                   static_cast<const RE::BSLightingShaderProperty*>(a_pass->shaderProperty) :
 		                                   nullptr;
@@ -70,7 +75,7 @@ namespace
 
 		return feature == RE::BSShaderMaterial::Feature::kEnvironmentMap &&
 		       a_pass->geometry &&
-		       ContainsEye(a_pass->geometry->name.c_str());
+		       NameContains(a_pass->geometry->name.c_str(), "eye");
 	}
 
 	void UpdateEyePermutation(const RE::BSLightingShader* a_shader, const RE::BSRenderPass* a_pass)
@@ -126,7 +131,6 @@ void VanillaFresnel::DrawSettings()
 	ImGui::BeginDisabled(!settings.EnableGGX);
 	CheckboxFlag(T(TKEY("enable_dynamic_cubemaps_conversion"), "Enable Auto Cubemaps Conversion"), settings.EnableDynamicCubemapsConversion);
 	ImGui::EndDisabled();
-	CheckboxFlag(T(TKEY("enable_eye_special_handling"), "Enable Eye Special Handling"), settings.EnableEyeSpecialHandling);
 
 	ImGui::SliderFloat(T(TKEY("roughness_multiplier"), "Roughness Multiplier"), &settings.RoughnessMultiplier, 0.0f, 10.0f, "%.2f");
 	ImGui::SliderFloat(T(TKEY("specular_roughness_blend"), "Specular Roughness Blend"), &settings.SpecularRoughnessBlend, 0.0f, 1.0f, "%.2f");

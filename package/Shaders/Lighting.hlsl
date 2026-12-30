@@ -2847,15 +2847,16 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 #	endif  // TRUE_PBR
 
 #	if defined(VANILLA_FRESNEL) && !defined(TRUE_PBR)
+	// Eyes, lashes and brows keep their normal look: the conversion would turn them into mirrors.
+	const bool isEyeMaterial = (Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::IsEye) != 0;
 #		if defined(PBR_MATO)
 	const bool enableVanillaFresnel = false;  // paged PBR pixels carry their own F0
 #		else
-	const bool enableVanillaFresnel = SharedData::vanillaFresnelSettings.Enable;
+	const bool enableVanillaFresnel = SharedData::vanillaFresnelSettings.Enable && !isEyeMaterial;
 #		endif
-	const bool isEyeMaterial = (Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::IsEye) != 0;
 	if (enableVanillaFresnel) {
 		material.F0 = SharedData::vanillaFresnelSettings.MinF0;
-		if (hasSpecular && !isEyeMaterial) {
+		if (hasSpecular) {
 			material.F0 = saturate(glossiness * SpecularColor.xyz / Math::PI);
 			float roughnessFromSpecular = (1.0 - glossiness) * (1.0 - glossiness);
 			float roughnessFromShininess = ShininessToRoughness(material.Shininess);
@@ -3020,10 +3021,6 @@ EARLY_DEPTH_STENCIL PS_OUTPUT main(PS_INPUT input, bool frontFace : SV_IsFrontFa
 
 #		if defined(VANILLA_FRESNEL) && !defined(TRUE_PBR)
 		if (enableVanillaFresnel) {
-			if (isEyeMaterial && SharedData::vanillaFresnelSettings.EnableEyeSpecialHandling) {
-				material.F0 = 0.027;
-				material.Roughness = 0.1;
-			}
 			material.Roughness = clamp(material.Roughness * SharedData::vanillaFresnelSettings.RoughnessMultiplier, 0.04, 1.0);
 		}
 #		endif

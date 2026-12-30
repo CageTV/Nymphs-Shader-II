@@ -17,7 +17,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 	namespace
 	{
 		// Vanilla hands out small sequential IDs, so this range never collides.
-		constexpr std::uint32_t kIdBase = 900000000;
+		constexpr std::uint32_t kIdBase = 950000000;
 
 		struct Setting
 		{
@@ -110,6 +110,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 		// back into caller code that may register more.
 		std::recursive_mutex g_settingsMutex;
 
+		constexpr const char* kTabMarker = "__cs_customTab";
 		constexpr const char* kNativeTabs[] = { "Gameplay", "Display", "Audio" };
 		constexpr std::size_t kNativeTabCount = std::size(kNativeTabs);
 
@@ -124,32 +125,12 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 
 		bool IsNativeTab(const std::string& a_tab) { return NativeTabIndex(a_tab) >= 0; }
 
-		std::string g_customTab;
-		bool g_haveCustomTab = false;
+		std::vector<std::string> g_customTabs;
 
 		void RegisterCustomTab(const std::string& a_tab)
 		{
-			if (g_haveCustomTab) {
-				if (a_tab != g_customTab)
-					logger::warn(
-						"VanillaSettingsEngine: '{}' ignored - only one custom tab ('{}') is supported",
-						a_tab, g_customTab);
-				return;
-			}
-			g_customTab = a_tab;
-			g_haveCustomTab = true;
-		}
-
-		// Category entries carry a translated label, so they are identified by position.
-		std::string TabAt(int a_index)
-		{
-			if (a_index < 0)
-				return {};
-			const auto index = static_cast<std::size_t>(a_index);
-
-			if (index < kNativeTabCount)
-				return kNativeTabs[index];
-			return index == kNativeTabCount && g_haveCustomTab ? g_customTab : std::string{};
+			if (std::ranges::find(g_customTabs, a_tab) == g_customTabs.end())
+				g_customTabs.push_back(a_tab);
 		}
 
 		bool g_hooked = false;
@@ -962,12 +943,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 				}
 
 				const int selected = static_cast<int>(idxVal.GetNumber());
-				const auto tab = TabAt(selected);
-				logger::debug("VanillaSettingsEngine: tab press [{}] '{}'", selected, tab.empty() ? "?" : tab);
-				if (tab.empty())
-					return;
-
-				if (IsNativeTab(tab)) {
+				if (selected >= 0 && selected < static_cast<int>(kNativeTabCount)) {
 					if (a_params.argCount >= 1 && a_params.args)
 						page.Invoke("onSettingsCategoryPress", nullptr, a_params.args, 1);
 					else
@@ -975,25 +951,40 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 					return;
 				}
 
-				ShowCustomTab(a_params.movie, page, tab);
+				RE::GFxValue entries, entry, marker;
+				if (selected >= 0 && list.GetMember("entryList", &entries) && entries.IsArray() &&
+					static_cast<std::uint32_t>(selected) < entries.GetArraySize() &&
+					entries.GetElement(static_cast<std::uint32_t>(selected), &entry) && entry.IsObject() &&
+					entry.GetMember(kTabMarker, &marker) && marker.IsNumber()) {
+					const auto tab = static_cast<std::size_t>(marker.GetNumber());
+					if (tab < g_customTabs.size()) {
+						ShowCustomTab(a_params.movie, page, g_customTabs[tab]);
+						return;
+					}
+				}
+
+				// Another plugin's row: it draws its own page.
+				g_showingCustomTab = false;
+				g_haveCurrentTab = false;
 			}
 		};
 		SettingsPressHandler g_settingsPressHandler;
 
-		void EnsureCustomTabEntry(RE::GFxMovieView* a_view, RE::GFxValue& a_entries)
+		void EnsureCustomTabEntries(RE::GFxMovieView* a_view, RE::GFxValue& a_entries)
 		{
-			constexpr auto marker = "__cs_customTab";
 			for (std::uint32_t i = 0, count = a_entries.GetArraySize(); i < count; ++i) {
 				RE::GFxValue entry;
-				if (a_entries.GetElement(i, &entry) && entry.IsObject() && entry.HasMember(marker))
+				if (a_entries.GetElement(i, &entry) && entry.IsObject() && entry.HasMember(kTabMarker))
 					return;
 			}
 
-			RE::GFxValue entry;
-			a_view->CreateObject(&entry);
-			entry.SetMember(marker, RE::GFxValue(true));
-			entry.SetMember("text", Text::MakeGFxString(g_customTab));
-			a_entries.Invoke("push", nullptr, &entry, 1);
+			for (std::size_t tab = 0; tab < g_customTabs.size(); ++tab) {
+				RE::GFxValue entry;
+				a_view->CreateObject(&entry);
+				entry.SetMember(kTabMarker, RE::GFxValue(static_cast<double>(tab)));
+				entry.SetMember("text", Text::MakeGFxString(g_customTabs[tab]));
+				a_entries.Invoke("push", nullptr, &entry, 1);
+			}
 		}
 
 		void BindItemPress(RE::GFxMovieView* a_view, RE::GFxValue& a_list, RE::GFxValue& a_page,
@@ -1013,7 +1004,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 		// than a tab's rows.
 		void InjectSettingsList(RE::GFxMovieView* a_view, RE::GFxValue& a_page)
 		{
-			if (g_settingsListInjected || !g_haveCustomTab)
+			if (g_settingsListInjected || g_customTabs.empty())
 				return;
 
 			RE::GFxValue panel, list;
@@ -1033,7 +1024,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 				return;
 			}
 
-			EnsureCustomTabEntry(a_view, entryList);
+			EnsureCustomTabEntries(a_view, entryList);
 
 			ListRows::Ensure(list, entryList.GetArraySize(), "SettingsList");
 
@@ -1073,7 +1064,7 @@ namespace NativeMenu::Vendor::VanillaSettingsEngine
 			BindItemPress(a_view, list, a_page, "onCSSettingsPress", &g_settingsPressHandler);
 
 			g_settingsListInjected = true;
-			logger::info("VanillaSettingsEngine: '{}' tab ready in the Settings list", g_customTab);
+			logger::info("VanillaSettingsEngine: {} tab(s) ready in the Settings list", g_customTabs.size());
 		}
 
 		// Clips are recycled as the list scrolls, so the entry says which

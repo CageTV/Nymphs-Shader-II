@@ -164,7 +164,7 @@ float MenuHeaderRenderer::RenderNavButtons(bool docked, ImVec2 min, float size, 
 
 std::string MenuHeaderRenderer::GetTitleText()
 {
-	return "Nymphs Shader II 1.1.0";
+	return "Nymphs Shader II 1.2.3";
 }
 
 std::string MenuHeaderRenderer::GetBuildTagText()

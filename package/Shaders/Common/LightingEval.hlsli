@@ -192,7 +192,7 @@ void EvaluateLighting(DirectContext context, MaterialProperties material,
 	float3 diffuseLightColor = context.lightColor * context.detailedShadow;
 	lightingOutput.diffuse = (LightDisk::DiffuseCosine(NdotL, context.lightDisk) * diffuseLightColor + EvaluateSoftLighting(context, material, NdotL)) * Color::BRDFScale;
 #	if defined(VANILLA_FRESNEL)
-	if (SharedData::vanillaFresnelSettings.Enable && SharedData::vanillaFresnelSettings.EnableGGX) {
+	if (SharedData::vanillaFresnelSettings.Enable && SharedData::vanillaFresnelSettings.EnableGGX && (Permutation::ExtraShaderDescriptor & Permutation::ExtraFlags::IsEye) == 0) {
 		lightingOutput.specular = diffuseLightColor * MicrofacetSpecular(context, material.F0, material.Roughness) * Color::PBRLightingCompensation * Color::PBRLightingScale;
 		float2 specularBRDF = BRDF::EnvBRDF(material.Roughness, saturate(dot(context.worldNormal, context.viewDir)));
 		lightingOutput.specular *= 1 + material.F0 * (1 / (specularBRDF.x + specularBRDF.y) - 1);
