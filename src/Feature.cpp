@@ -53,6 +53,7 @@
 #include "Features/VolumetricLighting.h"
 #include "Features/VolumetricShadows.h"
 #include "Features/VanillaFresnel.h"
+#include "Features/BodyDeformation.h"
 #include "Features/WaterEffects.h"
 #include "Features/WetnessEffects.h"
 #include "Features/WindFeature.h"
@@ -297,6 +298,7 @@ const std::vector<Feature*>& Feature::GetFeatureList()
 		&globals::features::physicalSky,
 		&globals::features::skin,
 		&globals::features::vanillaFresnel,
+		&globals::features::bodyDeformation,
 		&globals::features::postProcessing,
 		&globals::features::proceduralAurora,
 		&globals::features::atmosphericOptics,

@@ -35,6 +35,7 @@ struct VolumetricLighting;
 class ViewAtmosphere;
 struct WaterEffects;
 struct VanillaFresnel;
+struct BodyDeformation;
 struct PerformanceOverlay;
 struct WetnessEffects;
 struct WindFeature;
@@ -143,6 +144,7 @@ namespace globals
 		extern ViewAtmosphere viewAtmosphere;
 		extern WaterEffects waterEffects;
 		extern VanillaFresnel vanillaFresnel;
+		extern BodyDeformation bodyDeformation;
 		extern PerformanceOverlay performanceOverlay;
 		extern WetnessEffects wetnessEffects;
 		extern WindFeature wind;

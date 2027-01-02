@@ -174,6 +174,8 @@ private:
 	std::atomic_bool exteriorWorldspaceActive{ false };
 	std::atomic_bool mapMenuOpen{ false };
 
+	/** @brief Builds and publishes the flowmap and water caches. */
+	void LoadWaterData();
 	void SetFlowmapTex() const;
 	/** @brief Returns whether DataLoaded published validated water resources for hooks and shaders. */
 	bool IsWaterDataReady() const;

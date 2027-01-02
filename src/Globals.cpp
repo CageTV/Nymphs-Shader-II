@@ -55,6 +55,7 @@
 #include "Features/VolumetricLighting.h"
 #include "Features/VolumetricShadows.h"
 #include "Features/VanillaFresnel.h"
+#include "Features/BodyDeformation.h"
 #include "Features/WaterEffects.h"
 #include "Features/WetnessEffects.h"
 #include "Features/WindFeature.h"
@@ -109,6 +110,7 @@ namespace globals
 		ViewAtmosphere viewAtmosphere{};
 		WaterEffects waterEffects{};
 		VanillaFresnel vanillaFresnel{};
+		BodyDeformation bodyDeformation{};
 		PerformanceOverlay performanceOverlay{};
 		WetnessEffects wetnessEffects{};
 		WindFeature wind{};

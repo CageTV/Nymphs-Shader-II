@@ -287,6 +287,17 @@ bool UnifiedWater::IsOverlayVisible() const
 
 void UnifiedWater::DataLoaded()
 {
+	// Plugins that answer file lookups from a startup snapshot (SkyrimFastStart) drop it in their own
+	// DataLoaded handler, which can run after this one. Until then the flowmap written here looks
+	// missing to the engine's texture loader, so build the water data once every handler has run.
+	if (const auto tasks = SKSE::GetTaskInterface())
+		tasks->AddTask([this] { LoadWaterData(); });
+	else
+		LoadWaterData();
+}
+
+void UnifiedWater::LoadWaterData()
+{
 	if (IsWaterDataReady())
 		return;
 	{
